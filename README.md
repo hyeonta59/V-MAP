@@ -1,4 +1,4 @@
-<img width="1263" height="1073" alt="3" src="https://github.com/user-attachments/assets/f4e8e48e-3a64-419a-8312-218e3fb08aff" /># 🧠 조영증강 뇌종양 MRI 변환 시스템 (V-MAP)
+># 🧠 조영증강 뇌종양 MRI 변환 시스템 (V-MAP)
 
 비조영 뇌종양 MRI를 기반으로 가상 조영증강 MRI 영상을 생성하고, 병변 영역 확인 및 결과 비교·시각화를 지원하는 웹 기반 시스템입니다.
 
