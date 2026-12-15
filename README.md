@@ -1,4 +1,4 @@
-# 🧠 조영증강 뇌종양 MRI 변환 시스템 (V-MAP)
+<img width="1263" height="1073" alt="3" src="https://github.com/user-attachments/assets/f4e8e48e-3a64-419a-8312-218e3fb08aff" /># 🧠 조영증강 뇌종양 MRI 변환 시스템 (V-MAP)
 
 비조영 뇌종양 MRI를 기반으로 가상 조영증강 MRI 영상을 생성하고, 병변 영역 확인 및 결과 비교·시각화를 지원하는 웹 기반 시스템입니다.
 
@@ -10,7 +10,7 @@
 
 조영증강 뇌종양 MRI는 종양 경계 파악에 중요하지만 조영제 부작용·비용 등의 한계가 있습니다. V-MAP은 비조영 MRI로 가상 조영 영상을 생성·비교해 진단 검토를 돕는 시스템입니다.
 
----
+
 
 | 항목 | 내용 |
 | --- | --- |
@@ -38,11 +38,11 @@
 ### 1. 통합 파이프라인
 <img width="4344" height="1971" alt="1" src="https://github.com/user-attachments/assets/d2711373-b04f-4804-bfaf-739c62e5c580" />
 
-비조영 뇌종양 MRI(`Pre`)에서 **U-Net**으로 병변 마스크(`Pred Mask`)를 추출한 뒤, 이를 결합해 가상 조영 MRI(`Pred_Post`)를 생성하는 2단계 파이프라인입니다. **Global/Local PatchGAN**과 종양 주변 **Ring ROI** 기반 손실로 전체 영상 품질과 병변 경계 표현을 함께 학습합니다.
+비조영 MRI(`Pre`)로 병변 마스크(`Pred Mask`)를 뽑고, 이를 합쳐 가상 조영 MRI(`Pred_Post`)를 만드는 2단계 구조입니다. 전체 영상 자연스러움과 종양 경계 디테일을 동시에 잡도록 설계했습니다.
 
-- **1단계 세그멘테이션 (U-Net):** 비조영 입력(`Pre`)으로부터 종양 영역 마스크(`Pred Mask`) 추출
-- **2단계 조영 변환 (Generator):** 비조영 영상(`Pre`)과 예측 마스크(`Pred Mask`)를 입력받아 가상 조영 영상(`Pred_Post`) 생성
-- **판별 및 손실 반영:** 전체 영상을 보는 **Global PatchGAN**, 종양 마스크 확장 및 **Ring ROI**를 보는 **Local PatchGAN**을 적용하고, **Adversarial Loss(Global, Local)**와 **Reconstruction Loss(Weighted L1)**를 결합해 `L_G_total`로 최적화
+- **1단계 (마스크 추출):** 비조영 MRI(`Pre`) → **U-Net** → 종양 마스크(`Pred Mask`)
+- **2단계 (가상 조영 생성):** `Pre` + `Pred Mask` → **Generator** → 가상 조영 MRI(`Pred_Post`)
+- **학습 보완:** 전체를 보는 **Global PatchGAN**과 종양 주변(`Ring ROI`)을 보는 **Local PatchGAN**, 복원 손실(`Weighted L1`)을 함께 반영해 `L_G_total`로 학습
 
 ---
 
@@ -53,22 +53,17 @@
 4. `server.py` 결과 전달 및 `index.html` 원본·생성 영상 비교 렌더링
 
 ---
-
 ## 🏗️ System Architecture
 
-**Presentation Layer**, **Application Layer**, **Model Layer**를 중심으로 **LIBRARIES**와 **INFRA**가 연계된 계층형 시스템 아키텍처입니다. 입력된 MRI를 전처리·분할·조영 변환 모델로 처리하고, 결과를 웹 화면에서 비교·시각화 및 다운로드할 수 있도록 구성했습니다.
+<img width="1263" height="1073" alt="3" src="https://github.com/user-attachments/assets/df7b91ba-f832-4dd0-a606-0d20f8394987" />
 
-- **Presentation Layer (전체 개발):** MRI 이미지 업로드, 분석 결과 파일 다운로드, 조영 MRI 비교, Mask 오버레이, 차트 시각화
-- **Application Layer (일부 개발 / 재사용):** `Flask` 서버 연동 및 `shutil`, `pathlib` 기반 파일·경로 처리
-- **Model Layer (일부 개발):**
-  - **종양 탐지 및 분할 모델:** `Encoder-Decoder`, `Skip Connection`
-  - **조영 이미지 생성 모델:** `Conditional GAN`, `PatchGAN Discriminator`
-  - **이미지 전처리:** `NIfTI Pipeline`
-- **LIBRARIES (재사용):**
-  - **UI LIBRARIES:** `React`, `shadcn/ui`, `Tailwind CSS`
-  - **MODEL LIBRARIES:** `PyTorch`, `torchvision`, `Numpy`, `PIL`, `nibabel`, `tqdm`
-- **INFRA (재사용):** `Python`, `CUDA`, `GPU`, `Window`
-- 
+MRI 업로드부터 모델 추론, 웹 비교·시각화까지 이어지는 3계층(Presentation · Application · Model)과 라이브러리·인프라 구조입니다.
+
+- **Presentation:** MRI 업로드, 조영 비교, Mask 오버레이, 차트 시각화, 결과 다운로드
+- **Application:** `Flask` 서버 및 `shutil`·`pathlib` 파일 처리
+- **Model:** `NIfTI Pipeline` 전처리 → 분할(`Encoder-Decoder`, `Skip Connection`) → 조영 생성(`Conditional GAN`, `PatchGAN`)
+- **Libraries & Infra:** `React`·`Tailwind CSS`·`shadcn/ui`, `PyTorch`·`NumPy`·`PIL`·`nibabel`, `Python`·`CUDA`·`GPU`·`Window`
+
 ---
 
 ## 👤 Use Cases
