@@ -1,77 +1,54 @@
-Brain Tumor Contrast Enhancement Generation Framework
-Overview
+# 조영증강 뇌종양 MRI 변환 시스템 (V-MAP)
 
-This study proposes a tumor-aware contrast enhancement generation framework for brain MRI. Existing contrast enhancement synthesis models, including transformer-based approaches such as DCE-FORMER, generate contrast-enhanced MRI directly from non-contrast MRI using an end-to-end architecture. While these methods achieve visually plausible results, they often fail to explicitly focus on tumor regions where contrast enhancement is clinically most important.
+> 비조영 MRI를 기반으로 조영증강 뇌종양 MRI 영상을 생성하고 결과를 시각화·비교하는 시스템
 
-To address this limitation, we introduce a two-stage framework that first localizes tumor regions through segmentation and then performs region-guided contrast enhancement generation. By incorporating explicit tumor information into the generation process, the proposed framework aims to improve the realism and clinical relevance of synthesized contrast-enhanced MRI.
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 
-Motivation
+---
 
-Contrast-enhanced MRI plays a crucial role in brain tumor diagnosis and treatment planning. However, gadolinium-based contrast agents increase examination costs and may pose risks to certain patients.
+## 📌 Project Overview
 
-Recent studies have attempted to synthesize contrast-enhanced MRI from non-contrast MRI using deep learning models. Among them, DCE-FORMER utilizes transformer architectures and mutual information learning to model global image relationships.
+조영증강 뇌종양 MRI는 종양 진단과 치료 계획에 중요하지만, 조영제 사용에 따른 비용과 환자 부담·위험 요소가 존재합니다. 본 프로젝트는 비조영 MRI 입력을 바탕으로 조영증강 MRI 영상을 생성하고, 생성 결과를 확인·비교할 수 있도록 구성한 시스템입니다.
 
-Despite their success, existing end-to-end approaches have several limitations:
+| 항목 | 내용 |
+| --- | --- |
+| **프로젝트명** | 조영증강 뇌종양 MRI 변환 시스템 (V-MAP) |
+| **개발 기간** | 2026.03 – 2026.06 |
+| **담당 역할** | PM, MRI 생성 결과 시각화 및 비교 기능 구현, UI 설계·개발 |
+| **주요 스택** | Python, PyTorch, HTML, Jupyter Notebook |
 
-Limitations of Existing Methods
-1. Lack of Explicit Tumor Awareness
+---
 
-Most methods process the entire MRI volume without explicit knowledge of tumor location.
+## 💡 My Contribution
 
-As a result:
+- **PM 및 일정·품질 관리:** `PM_WBS.md`, `CM_checklist.md`, `QA_checklist.md` 등 프로젝트 진행 일정과 체크리스트 관리에 참여했습니다.
+- **UI 설계 및 화면 구성:** `index.html`을 중심으로 결과를 확인하고 비교하기 쉬운 화면 구조를 설계·구현했습니다.
+- **결과 시각화 및 연계:** 모델 실험 및 서버·화면 연동 과정에서 생성 결과 비교와 시각화가 직관적으로 보이도록 구성했습니다.
 
-Tumor and normal tissues are treated equally.
-Important enhancement patterns may be diluted.
-Small lesions can be overlooked.
-2. Inefficient Use of Model Capacity
+---
 
-The model attempts to reconstruct all anatomical structures simultaneously:
+## 📂 Repository Files
 
-Skull
-Cerebrospinal fluid
-Healthy brain tissue
-Tumor regions
+| 파일명 | 설명 |
+| --- | --- |
+| `VCE.ipynb` | 영상 생성 및 실험 노트북 |
+| `server.py` | 요청 처리 및 연동용 Python 서버 스크립트 |
+| `index.html` | 결과 확인 및 비교를 위한 웹 인터페이스 |
+| `PM_WBS.md` | 프로젝트 일정(WBS) 관리 문서 |
+| `CM_checklist.md` | 형상 관리 체크리스트 |
+| `QA_checklist.md` | 품질 검증 체크리스트 |
+| `README.md` | 프로젝트 소개 및 문서 |
 
-This may reduce the capacity available for learning tumor-specific enhancement characteristics.
+---
 
-3. Limited Interpretability
+## 🚀 Quick Start
 
-End-to-end generation models provide little insight into:
+```bash
+# 1. 저장소 클론
+git clone [https://github.com/hyeonta59/V-MAP.git](https://github.com/hyeonta59/V-MAP.git)
+cd V-MAP
 
-Whether tumor localization was successful.
-Which regions contributed most to enhancement synthesis.
-4. Reduced Clinical Explainability
-
-Clinicians often require evidence showing where enhancement originates.
-
-Existing methods typically provide only attention maps, making clinical interpretation difficult.
-
-Proposed Framework
-
-The proposed framework consists of two sequential stages.
-
-Stage 1: Tumor Segmentation
-
-A segmentation network is trained to identify tumor regions from non-contrast MRI.
-
-Output:
-
-Tumor probability map
-Binary tumor mask
-
-This stage provides explicit localization information that is unavailable in conventional synthesis models.
-
-Stage 2: Tumor-Guided Contrast Enhancement Generation
-
-The predicted tumor mask is incorporated into a conditional image generation model.
-
-Input:
-
-Non-contrast MRI
-Predicted tumor mask
-
-Output:
-
-Synthesized contrast-enhanced MRI
-
-The generator focuses on clinically important tumor regions while preserving surrounding anatomical structures.
+# 2. 서버 실행 (환경 및 의존성 설정 후)
+python server.py
