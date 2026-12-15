@@ -56,15 +56,19 @@
 
 ## 🏗️ System Architecture
 
-<img width="1263" height="1073" alt="3" src="https://github.com/user-attachments/assets/b417bd8b-ca7f-4c9d-a33e-468abc6ed9e8" />
+**Presentation Layer**, **Application Layer**, **Model Layer**를 중심으로 **LIBRARIES**와 **INFRA**가 연계된 계층형 시스템 아키텍처입니다. 입력된 MRI를 전처리·분할·조영 변환 모델로 처리하고, 결과를 웹 화면에서 비교·시각화 및 다운로드할 수 있도록 구성했습니다.
 
-모델 학습·추론, 서버 연동, 웹 화면 시각화, 프로젝트 관리 문서가 각 역할에 맞게 분리·연계된 구조입니다.
-
-- **모델 및 실험 (`VCE.ipynb`):** 전처리, U-Net 세그멘테이션, Pix2pixGAN 조영증강 영상 변환 파이프라인
-- **서버 연동 (`server.py`):** 요청 처리 및 결과 데이터 전달
-- **웹 시각화 (`index.html`):** 비조영·예측 조영 MRI 비교 및 시각화 화면
-- **프로젝트 관리 (`PM_WBS.md`, `CM_checklist.md`, `QA_checklist.md`):** 일정, 형상, 품질 검증 관리
-
+- **Presentation Layer (전체 개발):** MRI 이미지 업로드, 분석 결과 파일 다운로드, 조영 MRI 비교, Mask 오버레이, 차트 시각화
+- **Application Layer (일부 개발 / 재사용):** `Flask` 서버 연동 및 `shutil`, `pathlib` 기반 파일·경로 처리
+- **Model Layer (일부 개발):**
+  - **종양 탐지 및 분할 모델:** `Encoder-Decoder`, `Skip Connection`
+  - **조영 이미지 생성 모델:** `Conditional GAN`, `PatchGAN Discriminator`
+  - **이미지 전처리:** `NIfTI Pipeline`
+- **LIBRARIES (재사용):**
+  - **UI LIBRARIES:** `React`, `shadcn/ui`, `Tailwind CSS`
+  - **MODEL LIBRARIES:** `PyTorch`, `torchvision`, `Numpy`, `PIL`, `nibabel`, `tqdm`
+- **INFRA (재사용):** `Python`, `CUDA`, `GPU`, `Window`
+- 
 ---
 
 ## 👤 Use Cases
