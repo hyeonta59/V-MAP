@@ -1,7 +1,8 @@
 # 🧠 조영증강 뇌종양 MRI 변환 시스템 (V-MAP)
 
 ## 📌 Project Overview
-<img width="1613" height="1152" alt="4" src="[https://github.com/user-attachments/assets/6623cf78-e620-400e-91fa-cbe2897d79ad](https://github.com/user-attachments/assets/6623cf78-e620-400e-91fa-cbe2897d79ad)" />
+
+<img width="1613" height="1152" alt="4" src="https://github.com/user-attachments/assets/ab1f7020-2ecb-4255-b8b9-49d8075a00a6" />
 
 비조영 뇌종양 MRI를 기반으로 가상 조영증강 MRI 영상을 생성하고, 병변 영역 확인 및 결과 비교·시각화를 지원하는 웹 기반 시스템입니다.
 
@@ -29,7 +30,7 @@
 ## 🔄 End-to-End Pipeline & Flowchart
 
 ### 1. 통합 파이프라인
-<img width="4344" height="1971" alt="1" src="[https://github.com/user-attachments/assets/d2711373-b04f-4804-bfaf-739c62e5c580](https://github.com/user-attachments/assets/d2711373-b04f-4804-bfaf-739c62e5c580)" />
+<img width="4344" height="1971" alt="1" src="https://github.com/user-attachments/assets/410fda0a-222e-415e-8a4a-0f2a694f517c" />
 
 비조영 MRI(`Pre`)로 병변 마스크(`Pred Mask`)를 뽑고, 이를 합쳐 가상 조영 MRI(`Pred_Post`)를 만드는 2단계 구조입니다. 전체 영상 자연스러움과 종양 경계 디테일을 동시에 잡도록 설계했습니다.
 
@@ -40,7 +41,8 @@
 ---
 
 ### 2. 처리 흐름도 (Flowchart)
-<img width="1095" height="744" alt="그림6" src="[https://github.com/user-attachments/assets/023a7bc9-edb7-4b5e-9c33-ac1db59ade39](https://github.com/user-attachments/assets/023a7bc9-edb7-4b5e-9c33-ac1db59ade39)" />
+
+<img width="1095" height="744" alt="그림6" src="https://github.com/user-attachments/assets/d2391ecd-6453-4712-ab10-5c2bf0f77794" />
 
 **UI**에서 MRI 폴더 업로드 및 분석 요청을 보내면, **서버**를 거쳐 **모델**이 전처리·분할·조영 변환을 수행하고 결과를 다시 **UI** 시각화 화면으로 보여주는 흐름입니다.
 
@@ -51,7 +53,7 @@
 ---
 
 ## 🏗️ System Architecture
-<img width="1263" height="1073" alt="3" src="[https://github.com/user-attachments/assets/df7b91ba-f832-4dd0-a606-0d20f8394987](https://github.com/user-attachments/assets/df7b91ba-f832-4dd0-a606-0d20f8394987)" />
+<img width="1263" height="1073" alt="3" src="https://github.com/user-attachments/assets/612a3679-3ced-4805-80f7-1ba9f0cb5b1c" />
 
 MRI 업로드부터 모델 추론, 웹 비교·시각화까지 이어지는 3계층(Presentation · Application · Model)과 라이브러리·인프라 구조입니다.
 
@@ -63,7 +65,7 @@ MRI 업로드부터 모델 추론, 웹 비교·시각화까지 이어지는 3계
 ---
 
 ## 👤 Use Cases
-<img width="1660" height="911" alt="9" src="[https://github.com/user-attachments/assets/8c46681f-0cd5-4303-8f49-dc796f6078c0](https://github.com/user-attachments/assets/8c46681f-0cd5-4303-8f49-dc796f6078c0)" />
+<img width="1660" height="911" alt="9" src="https://github.com/user-attachments/assets/ad614cea-d539-4ac4-869d-bf4efb91c50e" />
 
 **사용자**와 **AI 조영 적용 변환 시스템** 간 주요 기능 흐름과 포함(`<<include>>`) 관계입니다.
 
