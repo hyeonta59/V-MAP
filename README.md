@@ -2,9 +2,12 @@
 
 ## 📌 Project Overview
 
+비조영 뇌종양 MRI를 기반으로 가상 조영증강 MRI 영상을 생성하고, 병변 영역 확인 및 결과 비교·시각화를 지원하는 웹 기반 시스템입니다.
+
+
 <img width="1613" height="1152" alt="4" src="https://github.com/user-attachments/assets/ab1f7020-2ecb-4255-b8b9-49d8075a00a6" />
 
-비조영 뇌종양 MRI를 기반으로 가상 조영증강 MRI 영상을 생성하고, 병변 영역 확인 및 결과 비교·시각화를 지원하는 웹 기반 시스템입니다.
+
 
 | 항목 | 내용 |
 | --- | --- |
