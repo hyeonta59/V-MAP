@@ -21,6 +21,19 @@
 
 ---
 
+## 🖼️ 화면 및 시각화 예시
+
+<!-- 추천 1: 웹 UI 전체 화면 캡처 (index.html 실행 화면) -->
+<!-- ![V-MAP 웹 화면](readme_assets/ui-main.png) -->
+
+<!-- 추천 2: 입력 영상 vs 생성 결과 비교 화면 캡처 -->
+<!-- ![MRI 결과 비교 화면](readme_assets/comparison-view.png) -->
+
+<!-- 추천 3: 2단계 프레임워크(분할 -> 조영증강 생성) 흐름 다이어그램 -->
+<!-- ![프레임워크 구조도](readme_assets/framework-flow.png) -->
+
+---
+
 ## 💡 My Contribution
 
 - **PM 및 일정·품질 관리:** `PM_WBS.md`, `CM_checklist.md`, `QA_checklist.md` 등 프로젝트 진행 일정과 체크리스트 관리에 참여했습니다.
