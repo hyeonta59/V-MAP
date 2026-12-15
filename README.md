@@ -21,16 +21,22 @@
 
 ---
 
-## 🖼️ 화면 및 시각화 예시
+## 🏗️ System Architecture & Flow
 
-<!-- 추천 1: 웹 UI 전체 화면 캡처 (index.html 실행 화면) -->
-<!-- ![V-MAP 웹 화면](readme_assets/ui-main.png) -->
+### 1. 시스템 아키텍처
+<!-- 넣으면 좋은 사진: 웹 UI(index.html), 서버(server.py), 모델/실험(VCE.ipynb) 간 구성 및 데이터 흐름을 나타낸 아키텍처 다이어그램 -->
+<!-- ![V-MAP 시스템 아키텍처](readme_assets/architecture.png) -->
 
-<!-- 추천 2: 입력 영상 vs 생성 결과 비교 화면 캡처 -->
-<!-- ![MRI 결과 비교 화면](readme_assets/comparison-view.png) -->
+### 2. 처리 흐름도
+<!-- 넣으면 좋은 사진: 비조영 MRI 입력 -> 종양 분할 및 조영증강 생성 -> 비교·시각화 출력까지의 단계별 흐름도 -->
+<!-- ![V-MAP 처리 흐름도](readme_assets/workflow.png) -->
 
-<!-- 추천 3: 2단계 프레임워크(분할 -> 조영증강 생성) 흐름 다이어그램 -->
-<!-- ![프레임워크 구조도](readme_assets/framework-flow.png) -->
+---
+
+## 🖼️ UI & Result Visualization
+
+<!-- 넣으면 좋은 사진: 웹 화면(index.html) 또는 입력 영상과 조영증강 생성 결과를 나란히 비교·시각화한 화면 캡처 (비식별 샘플 기준) -->
+<!-- ![V-MAP 결과 비교 화면](readme_assets/ui-comparison.png) -->
 
 ---
 
