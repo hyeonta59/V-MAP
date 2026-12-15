@@ -1,73 +1,56 @@
-# 조영증강 뇌종양 MRI 변환 시스템 (V-MAP)
+# 🧠 조영증강 뇌종양 MRI 변환 시스템 (V-MAP)
 
-> 비조영 MRI를 기반으로 조영증강 뇌종양 MRI 영상을 생성하고 결과를 시각화·비교하는 시스템
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+비조영 뇌종양 MRI를 기반으로 가상 조영증강 MRI 영상을 생성하고, 병변 영역 확인 및 결과 비교·시각화를 지원하는 웹 기반 시스템입니다.
 
 ---
 
 ## 📌 Project Overview
 
-조영증강 뇌종양 MRI는 종양 진단과 치료 계획에 중요하지만, 조영제 사용에 따른 비용과 환자 부담·위험 요소가 존재합니다. 본 프로젝트는 비조영 MRI 입력을 바탕으로 조영증강 MRI 영상을 생성하고, 생성 결과를 확인·비교할 수 있도록 구성한 시스템입니다.
+조영증강 뇌종양 MRI는 종양의 경계와 범위를 파악하고 치료 계획을 세우는 데 핵심적이지만, 조영제 투여에 따른 부작용·알레르기 위험, 신장 기능 부담, 검사 비용 및 시간 증가 등의 한계가 존재합니다. **V-MAP**은 비조영 MRI 입력으로부터 조영증강 MRI 변환 결과를 생성하고, 원본과 생성 결과를 비교·시각화하여 의료진 및 검토자의 판단을 보조할 수 있도록 설계되었습니다.
 
 | 항목 | 내용 |
 | --- | --- |
 | **프로젝트명** | 조영증강 뇌종양 MRI 변환 시스템 (V-MAP) |
+| **수행 조직** | MediCore (2026년 1학기 융합캡스톤디자인 I) |
 | **개발 기간** | 2026.03 – 2026.06 |
 | **담당 역할** | PM, MRI 생성 결과 시각화 및 비교 기능 구현, UI 설계·개발 |
-| **주요 스택** | Python, PyTorch, HTML, Jupyter Notebook |
+| **주요 모델** | U-Net (세그멘테이션), Pix2pixGAN (조영증강 영상 변환) |
 
 ---
 
-## 🏗️ System Architecture & Flow
+## 🛠️ Tech Stack & Environment
 
-### 1. 시스템 아키텍처
-<!-- 넣으면 좋은 사진: 웹 UI(index.html), 서버(server.py), 모델/실험(VCE.ipynb) 간 구성 및 데이터 흐름을 나타낸 아키텍처 다이어그램 -->
-<!-- ![V-MAP 시스템 아키텍처](readme_assets/architecture.png) -->
-
-### 2. 처리 흐름도
-<!-- 넣으면 좋은 사진: 비조영 MRI 입력 -> 종양 분할 및 조영증강 생성 -> 비교·시각화 출력까지의 단계별 흐름도 -->
-<!-- ![V-MAP 처리 흐름도](readme_assets/workflow.png) -->
-
----
-
-## 🖼️ UI & Result Visualization
-
-<!-- 넣으면 좋은 사진: 웹 화면(index.html) 또는 입력 영상과 조영증강 생성 결과를 나란히 비교·시각화한 화면 캡처 (비식별 샘플 기준) -->
-<!-- ![V-MAP 결과 비교 화면](readme_assets/ui-comparison.png) -->
-
----
-
-## 💡 My Contribution
-
-- **PM 및 일정·품질 관리:** `PM_WBS.md`, `CM_checklist.md`, `QA_checklist.md` 등 프로젝트 진행 일정과 체크리스트 관리에 참여했습니다.
-- **UI 설계 및 화면 구성:** `index.html`을 중심으로 결과를 확인하고 비교하기 쉬운 화면 구조를 설계·구현했습니다.
-- **결과 시각화 및 연계:** 모델 실험 및 서버·화면 연동 과정에서 생성 결과 비교와 시각화가 직관적으로 보이도록 구성했습니다.
-
----
-
-## 📂 Repository Files
-
-| 파일명 | 설명 |
+| 구분 | 항목 |
 | --- | --- |
-| `VCE.ipynb` | 영상 생성 및 실험 노트북 |
-| `server.py` | 요청 처리 및 연동용 Python 서버 스크립트 |
-| `index.html` | 결과 확인 및 비교를 위한 웹 인터페이스 |
-| `PM_WBS.md` | 프로젝트 일정(WBS) 관리 문서 |
-| `CM_checklist.md` | 형상 관리 체크리스트 |
-| `QA_checklist.md` | 품질 검증 체크리스트 |
-| `README.md` | 프로젝트 소개 및 문서 |
+| **개발 언어** | Python, Java, HTML |
+| **개발 Tool** | Google Colab, Jupyter Notebook |
+| **실행 환경** | Web Browser (Chrome, Edge) |
+| **주요 활용 기술** | PyTorch, CLAHE 전처리, U-Net, Pix2pixGAN, 웹 기반 결과 비교 뷰어 |
 
 ---
 
-## 🚀 Quick Start
+## 🔄 End-to-End Pipeline & Flowchart
 
-```bash
-# 1. 저장소 클론
-git clone [https://github.com/hyeonta59/V-MAP.git](https://github.com/hyeonta59/V-MAP.git)
-cd V-MAP
+### 1. 통합 파이프라인
+비조영 뇌종양 MRI 입력부터 전처리, 종양 영역 세그멘테이션, 가상 조영증강 MRI 생성, 서버 연동 및 브라우저 시각화까지 하나의 파이프라인으로 연결했습니다.
 
-# 2. 서버 실행 (환경 및 의존성 설정 후)
-python server.py
+> 💡 통합 파이프라인 다이어그램 이미지를 추가할 경우 `assets/pipeline.png` 경로에 업로드한 뒤 아래 주석을 해제해 주세요.
+> `![End-to-End Pipeline](assets/pipeline.png)`
+
+```text
+[비조영 뇌종양 MRI 입력]
+        │
+        ▼
+[영상 전처리 (CLAHE 등)]
+        │
+        ▼
+[병변 세그멘테이션 (U-Net)]
+        │
+        ▼
+[가상 조영증강 MRI 생성 (Pix2pixGAN)]
+        │
+        ▼
+[서버 연동 및 결과 처리 (server.py)]
+        │
+        ▼
+[웹 결과 비교 및 시각화 (index.html)]
