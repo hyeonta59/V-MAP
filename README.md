@@ -27,7 +27,7 @@
 
 ## 🔄 Pipeline & Flow
 
-### 1. 파이프라인
+### 1. Pipeline
 <img width="4344" height="1971" alt="1" src="https://github.com/user-attachments/assets/410fda0a-222e-415e-8a4a-0f2a694f517c" />
 
 비조영 MRI(`Pre`)로 병변 마스크(`Pred Mask`)를 뽑고, 이를 합쳐 가상 조영 MRI(`Pred_Post`)를 만드는 2단계 구조입니다. 전체 영상 자연스러움과 종양 경계 디테일을 동시에 잡도록 설계했습니다.
@@ -38,7 +38,7 @@
 
 ---
 
-### 2. 흐름도
+### 2. Flowchart
 
 <img width="1095" height="744" alt="그림6" src="https://github.com/user-attachments/assets/d2391ecd-6453-4712-ab10-5c2bf0f77794" />
 
@@ -102,7 +102,7 @@ MRI 업로드부터 모델 추론, 웹 비교·시각화까지 이어지는 3계
 ---
 
 ## 🖼️ UI & Visualization
-<img width="8452" height="1949" alt="그림8" src="https://github.com/user-attachments/assets/f64b40dc-6537-48e4-b08c-d04036212363" />
+<img width="8474" height="1971" alt="그림9" src="https://github.com/user-attachments/assets/d227a0dc-afcb-496c-92f1-7a305dd496f2" />
 
 - **비교 뷰어:** 비조영 입력 영상과 생성된 조영증강 MRI를 나란히 배치해 변화와 경계를 비교
 - **결과 시각화:** 병변 영역 확인 및 검토가 직관적으로 이루어지도록 화면 구성
