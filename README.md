@@ -8,7 +8,9 @@
 <img width="1613" height="1152" alt="4" src="https://github.com/user-attachments/assets/6623cf78-e620-400e-91fa-cbe2897d79ad" />
 
 
-조영증강 뇌종양 MRI는 종양의 경계와 범위를 파악하고 치료 계획을 세우는 데 핵심적이지만, 조영제 투여에 따른 부작용·알레르기 위험, 신장 기능 부담, 검사 비용 및 시간 증가 등의 한계가 존재합니다. **V-MAP**은 비조영 MRI 입력으로부터 조영증강 MRI 변환 결과를 생성하고, 원본과 생성 결과를 비교·시각화하여 의료진 및 검토자의 판단을 보조할 수 있도록 설계되었습니다.
+조영증강 뇌종양 MRI는 종양 경계 파악에 중요하지만 조영제 부작용·비용 등의 한계가 있습니다. V-MAP은 비조영 MRI로 가상 조영 영상을 생성·비교해 진단 검토를 돕는 시스템입니다.
+
+---
 
 | 항목 | 내용 |
 | --- | --- |
@@ -33,13 +35,16 @@
 
 ## 🔄 End-to-End Pipeline & Flowchart
 
-### 1. 통합 파이프라인 (모델 전처리 · 세그멘테이션 · 조영 변환)
-비조영 뇌종양 MRI 입력을 전처리한 뒤, 세그멘테이션과 조영증강 영상 생성 모델을 거쳐 서버 및 웹 시각화까지 연결한 통합 파이프라인입니다.
+### 1. 통합 파이프라인
+<img width="4344" height="1971" alt="1" src="https://github.com/user-attachments/assets/d2711373-b04f-4804-bfaf-739c62e5c580" />
 
-- **전처리:** 입력 MRI 영상에 CLAHE 등 전처리를 적용해 명암 대비와 병변 식별 기반을 보완
-- **세그멘테이션 (U-Net):** 비조영 MRI 기반 종양 영역 세그멘테이션 및 마스크 추출
-- **조영증강 영상 변환 (Pix2pixGAN):** 비조영 영상과 추출 정보를 바탕으로 가상 조영증강 MRI 생성
-- **연동 및 시각화:** 생성 결과를 `server.py`를 거쳐 `index.html` 화면에서 원본과 비교·시각화
+비조영 뇌종양 MRI(`Pre`)에서 **U-Net**으로 병변 마스크(`Pred Mask`)를 추출한 뒤, 이를 결합해 가상 조영 MRI(`Pred_Post`)를 생성하는 2단계 파이프라인입니다. **Global/Local PatchGAN**과 종양 주변 **Ring ROI** 기반 손실로 전체 영상 품질과 병변 경계 표현을 함께 학습합니다.
+
+- **1단계 세그멘테이션 (U-Net):** 비조영 입력(`Pre`)으로부터 종양 영역 마스크(`Pred Mask`) 추출
+- **2단계 조영 변환 (Generator):** 비조영 영상(`Pre`)과 예측 마스크(`Pred Mask`)를 입력받아 가상 조영 영상(`Pred_Post`) 생성
+- **판별 및 손실 반영:** 전체 영상을 보는 **Global PatchGAN**, 종양 마스크 확장 및 **Ring ROI**를 보는 **Local PatchGAN**을 적용하고, **Adversarial Loss(Global, Local)**와 **Reconstruction Loss(Weighted L1)**를 결합해 `L_G_total`로 최적화
+
+---
 
 ### 2. 처리 흐름도 (Flowchart)
 1. 비조영 뇌종양 MRI 입력
@@ -50,6 +55,8 @@
 ---
 
 ## 🏗️ System Architecture
+
+<img width="1263" height="1073" alt="3" src="https://github.com/user-attachments/assets/b417bd8b-ca7f-4c9d-a33e-468abc6ed9e8" />
 
 모델 학습·추론, 서버 연동, 웹 화면 시각화, 프로젝트 관리 문서가 각 역할에 맞게 분리·연계된 구조입니다.
 
